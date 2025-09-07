@@ -119,7 +119,6 @@ void BLASTBufferItemConsumer::addAndGetFrameTimestamps(const NewFrameEventsEntry
         // only after the producer connects and requests
         // deltas for the first time.  Forward this intent
         // to SF-side to turn event processing back on
-        mPreviouslyConnected = mCurrentlyConnected;
         mCurrentlyConnected = true;
         mFrameEventHistory.getAndResetDelta(outDelta);
     }
