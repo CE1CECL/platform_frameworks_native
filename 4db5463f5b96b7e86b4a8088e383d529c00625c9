@@ -33,6 +33,24 @@
       "message": "Can we get rid of the variable in the header as well?",
       "revId": "4db5463f5b96b7e86b4a8088e383d529c00625c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcb7c5ce_cad3f377",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1470474
+      },
+      "writtenOn": "2025-09-08T19:23:37Z",
+      "side": 1,
+      "message": "i don\u0027t think we can because onDisconnect() does a read/write: https://cs.android.com/android/platform/superproject/+/android-latest-release:frameworks/native/libs/gui/BLASTBufferQueue.cpp;l\u003d100;drc\u003dd7b71ac5337c06dd3c368dc796d8ab17597818e7",
+      "parentUuid": "70e2800d_ad045328",
+      "revId": "4db5463f5b96b7e86b4a8088e383d529c00625c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
