@@ -16,6 +16,23 @@
       "message": "Please review whether the changes in this patch are reasonable. Thank you.",
       "revId": "4db5463f5b96b7e86b4a8088e383d529c00625c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70e2800d_ad045328",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060289
+      },
+      "writtenOn": "2025-09-08T19:13:22Z",
+      "side": 1,
+      "message": "Can we get rid of the variable in the header as well?",
+      "revId": "4db5463f5b96b7e86b4a8088e383d529c00625c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
