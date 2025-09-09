@@ -97,11 +97,10 @@ namespace android {
 
 void BLASTBufferItemConsumer::onDisconnect() {
     Mutex::Autolock lock(mMutex);
-    mPreviouslyConnected = mCurrentlyConnected;
-    mCurrentlyConnected = false;
-    if (mPreviouslyConnected) {
+    if (mConnectedState) {
         mDisconnectEvents.push(mCurrentFrameNumber);
     }
+    mConnectedState = false;
     mFrameEventHistory.onDisconnect();
 }
 
@@ -119,8 +118,7 @@ void BLASTBufferItemConsumer::addAndGetFrameTimestamps(const NewFrameEventsEntry
         // only after the producer connects and requests
         // deltas for the first time.  Forward this intent
         // to SF-side to turn event processing back on
-        mPreviouslyConnected = mCurrentlyConnected;
-        mCurrentlyConnected = true;
+        mConnectedState = true;
         mFrameEventHistory.getAndResetDelta(outDelta);
     }
 }
@@ -134,7 +132,7 @@ void BLASTBufferItemConsumer::updateFrameTimestamps(
 
     // if the producer is not connected, don't bother updating,
     // the next producer that connects won't access this frame event
-    if (!mCurrentlyConnected) return;
+    if (!mConnectedState) return;
     std::shared_ptr<FenceTime> glDoneFenceTime = std::make_shared<FenceTime>(glDoneFence);
     std::shared_ptr<FenceTime> presentFenceTime = std::make_shared<FenceTime>(presentFence);
     std::shared_ptr<FenceTime> releaseFenceTime = std::make_shared<FenceTime>(prevReleaseFence);

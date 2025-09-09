@@ -52,9 +52,7 @@ public:
           : BufferItemConsumer(consumer, consumerUsage, bufferCount, controlledByApp),
 #endif // COM_ANDROID_GRAPHICS_LIBGUI_FLAGS(WB_CONSUMER_BASE_OWNS_BQ)
             mBLASTBufferQueue(std::move(bbq)),
-            mCurrentlyConnected(false),
-            mPreviouslyConnected(false) {
-    }
+            mConnectedState(false) {}
 
     void onDisconnect() override EXCLUDES(mMutex);
     void addAndGetFrameTimestamps(const NewFrameEventsEntry* newTimestamps,
@@ -83,8 +81,7 @@ private:
     Mutex mMutex;
     ConsumerFrameEventHistory mFrameEventHistory GUARDED_BY(mMutex);
     std::queue<uint64_t> mDisconnectEvents GUARDED_BY(mMutex);
-    bool mCurrentlyConnected GUARDED_BY(mMutex);
-    bool mPreviouslyConnected GUARDED_BY(mMutex);
+    bool mConnectedState GUARDED_BY(mMutex);
 };
 
 class BLASTBufferQueue : public ConsumerBase::FrameAvailableListener {
